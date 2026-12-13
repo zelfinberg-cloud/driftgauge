@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Action bundle is up to date
+        run: git diff --exit-code packages/action/dist
+      - name: CLI smoke test (simulated provider, no network)
+        run: |
+          node packages/cli/dist/index.js run --provider simulated --model sim/atlas-large --repeat 2 --out /tmp/a.json
+          node packages/cli/dist/index.js verify /tmp/a.json
+      - run: pnpm --filter @driftgauge/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: artifacts/*.png
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the DriftGauge action against the simulated provider
+        id: dg
+        uses: ./packages/action
+        with:
+          provider: simulated
+          model: sim/meridian-flash
+          repeat: "2"
+          out: dg-bundle.json
+      - run: test -s dg-bundle.json && echo "bundle ${{ steps.dg.outputs.bundle-id }} regressions [${{ steps.dg.outputs.regressions }}]"
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t driftgauge:ci .
+      - run: docker run --rm driftgauge:ci suite
+      - run: docker run --rm driftgauge:ci run --provider simulated --model sim/cobalt-pro --repeat 1 --out /tmp/b.json

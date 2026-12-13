@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0b1220;
+  --color-panel: #121c2f;
+  --color-panel-raised: #1a2740;
+  --color-gauge: #22d3ee;
+  --color-gauge-deep: #0891b2;
+  --color-signal: #34d399;
+  --color-link: #2563eb;
+  --color-paper: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-sub: #475569;
+  --color-muted: #64748b;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-line: #e2e8f0;
+  --color-line-dark: #24324c;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  body { font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: rgb(34 211 238 / 0.3); }
+  :focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; border-radius: 6px; }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility mono { font-family: var(--font-mono); letter-spacing: -0.01em; }
+
+.dg-chart-wrap svg { display: block; width: 100%; height: auto; }
+.dg-report-embed .dg-report { max-width: none; }
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
+
+/* Grid items may shrink below their min-content (wide tables and code scroll inside their own containers). */
+.grid > * { min-width: 0; }

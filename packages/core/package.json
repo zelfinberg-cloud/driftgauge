@@ -1,0 +1,59 @@
+{
+  "name": "@driftgauge/core",
+  "version": "0.1.0",
+  "description": "DriftGauge core: deterministic LLM reliability probe suite, provider adapters (OpenAI, Anthropic, Gemini, Mistral, OpenRouter-compatible, simulated), statistical change detection (CUSUM, Wilson intervals) and Ed25519-signed, RFC 8785-canonical result bundles.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zelfinberg-cloud/driftgauge.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/zelfinberg-cloud/driftgauge/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/zelfinberg-cloud/driftgauge/issues"
+  },
+  "keywords": [
+    "llm",
+    "reliability",
+    "observability",
+    "drift",
+    "monitoring",
+    "openai",
+    "anthropic",
+    "gemini",
+    "benchmark",
+    "ed25519",
+    "rfc8785",
+    "cusum"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/ed25519": "3.3.0",
+    "@noble/hashes": "2.5.0",
+    "canonicalize": "5.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

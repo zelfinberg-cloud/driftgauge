@@ -1,0 +1,41 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      - name: Publish @driftgauge/core and @driftgauge/cli (only when NPM_TOKEN is configured)
+        if: env.NPM_TOKEN != ''
+        run: |
+          pnpm --filter @driftgauge/core publish --access public --no-git-checks --provenance
+          pnpm --filter @driftgauge/cli publish --access public --no-git-checks --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Skip npm publish
+        if: env.NPM_TOKEN == ''
+        run: echo "NPM_TOKEN not set - skipping npm publish."
+      - name: Attach Action bundle and demo report to the release
+        run: |
+          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --generate-notes
+          cp packages/action/dist/index.js driftgauge-action-index.js
+          node packages/cli/dist/index.js report --demo --out driftgauge-report-demo.html
+          gh release upload "${GITHUB_REF_NAME}" driftgauge-action-index.js driftgauge-report-demo.html --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

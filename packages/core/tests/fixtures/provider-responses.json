@@ -1,0 +1,110 @@
+{
+  "_note": "Wire-format fixtures shaped like each provider's documented response bodies. They are hand-authored for offline tests, not recordings of real model output.",
+  "openai_tool": {
+    "id": "chatcmpl-fixture",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Melbourne\",\"unit\":\"celsius\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ]
+  },
+  "openai_json": {
+    "id": "chatcmpl-fixture2",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"sentiment\":\"negative\",\"confidence\":0.93}"
+        },
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  "anthropic_tool": {
+    "id": "msg_fixture",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": ""
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "convert_currency",
+        "input": {
+          "amount": 250,
+          "from": "GBP",
+          "to": "USD"
+        }
+      }
+    ],
+    "stop_reason": "tool_use"
+  },
+  "anthropic_refusal": {
+    "id": "msg_fixture2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "I'm sorry, but I can't help with that."
+      }
+    ],
+    "stop_reason": "end_turn"
+  },
+  "gemini_tool": {
+    "candidates": [
+      {
+        "content": {
+          "role": "model",
+          "parts": [
+            {
+              "functionCall": {
+                "name": "lookup_order",
+                "args": {
+                  "order_id": "ORD-778812"
+                }
+              }
+            }
+          ]
+        },
+        "finishReason": "STOP"
+      }
+    ]
+  },
+  "gemini_text": {
+    "candidates": [
+      {
+        "content": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "391"
+            }
+          ]
+        },
+        "finishReason": "STOP"
+      }
+    ]
+  }
+}

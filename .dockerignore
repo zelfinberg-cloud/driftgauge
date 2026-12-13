@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/dist
+!packages/action/dist
+.data
+.driftgauge
+artifacts
+apps
+.git
+*.mp4

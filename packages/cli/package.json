@@ -1,0 +1,50 @@
+{
+  "name": "@driftgauge/cli",
+  "version": "0.1.0",
+  "description": "DriftGauge CLI: run a deterministic LLM reliability probe suite against your own API keys, sign tamper-evident result bundles, detect silent model drift and generate reports.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zelfinberg-cloud/driftgauge.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/zelfinberg-cloud/driftgauge/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/zelfinberg-cloud/driftgauge/issues"
+  },
+  "keywords": [
+    "llm",
+    "reliability",
+    "drift",
+    "monitoring",
+    "cli",
+    "openai",
+    "anthropic",
+    "gemini",
+    "mistral",
+    "openrouter",
+    "benchmark"
+  ],
+  "type": "module",
+  "bin": {
+    "driftgauge": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/chmod.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@driftgauge/core": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

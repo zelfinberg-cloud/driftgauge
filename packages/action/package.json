@@ -1,0 +1,21 @@
+{
+  "name": "@driftgauge/action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Action: run the DriftGauge probe suite against your model, sign the result bundle and fail on statistically significant regressions.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit && node scripts/bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@driftgauge/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

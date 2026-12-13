@@ -1,0 +1,56 @@
+name: "DriftGauge LLM Reliability Probe"
+description: "Run a deterministic LLM reliability probe suite (JSON schema, tool calls, canaries, refusals, latency) and fail on significant regressions."
+author: "Zelfinberg Studios"
+branding:
+  icon: "activity"
+  color: "blue"
+inputs:
+  provider:
+    description: "simulated | openai | anthropic | gemini | mistral | openrouter | openai-compatible"
+    required: false
+    default: "simulated"
+  model:
+    description: "Model name sent to the provider."
+    required: true
+  api-key:
+    description: "Provider API key (pass a secret). Not needed for the simulated provider."
+    required: false
+  base-url:
+    description: "Override the API base URL (required for openai-compatible)."
+    required: false
+  repeat:
+    description: "Repetitions of every probe."
+    required: false
+    default: "5"
+  concurrency:
+    description: "Maximum in-flight requests."
+    required: false
+    default: "4"
+  baseline:
+    description: "Path to a previous result bundle to compare against (e.g. restored from cache or an artifact)."
+    required: false
+  signing-key:
+    description: "Base64url Ed25519 private key (secret). If empty an ephemeral key is generated for this run."
+    required: false
+  out:
+    description: "Where to write the signed bundle."
+    required: false
+    default: "driftgauge-bundle.json"
+  fail-on-regression:
+    description: "Fail the step when a metric regresses significantly versus the baseline."
+    required: false
+    default: "true"
+outputs:
+  bundle-path:
+    description: "Path of the signed result bundle."
+  bundle-id:
+    description: "Content-derived bundle id."
+  regressions:
+    description: "Comma-separated regressed metrics (empty when none)."
+  json-valid:
+    description: "Structured-output validity (0–1)."
+  p99-ms:
+    description: "p99 latency in milliseconds."
+runs:
+  using: "node24"
+  main: "dist/index.js"
