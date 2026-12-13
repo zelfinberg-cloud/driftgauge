@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -36,7 +36,7 @@ jobs:
   action:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run the DriftGauge action against the simulated provider
         id: dg
         uses: ./packages/action
@@ -49,7 +49,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t driftgauge:ci .
       - run: docker run --rm driftgauge:ci suite
       - run: docker run --rm driftgauge:ci run --provider simulated --model sim/cobalt-pro --repeat 1 --out /tmp/b.json
